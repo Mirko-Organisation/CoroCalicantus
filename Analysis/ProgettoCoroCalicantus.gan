@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?><project name="Untitled Gantt Project" company="" webLink="http://" view-date="2026-09-20" view-index="0" gantt-divider-location="327" resource-divider-location="300" version="3.3.3316" locale="en_US">
+<?xml version="1.0" encoding="UTF-8"?><project name="Untitled Gantt Project" company="" webLink="http://" view-date="2026-10-25" view-index="0" gantt-divider-location="312" resource-divider-location="300" version="3.3.3316" locale="en_US">
     <description/>
     <view zooming-state="default:6" id="gantt-chart">
-        <field id="tpd3" name="Name" width="176" order="0"/>
-        <field id="tpd4" name="Begin date" width="67" order="1"/>
-        <field id="tpd5" name="End date" width="68" order="2"/>
+        <field id="tpd3" name="Name" width="167" order="0"/>
+        <field id="tpd4" name="Begin date" width="64" order="1"/>
+        <field id="tpd5" name="End date" width="65" order="2"/>
         <field id="tpd15" name="Notes" width="20" order="3"/>
         <option id="filter.completedTasks" value="false"/>
         <option id="filter.dueTodayTasks" value="false"/>
@@ -39,9 +39,7 @@
             <taskproperty id="tpd8" name="coordinator" type="default" valuetype="text"/>
             <taskproperty id="tpd9" name="predecessorsr" type="default" valuetype="text"/>
         </taskproperties>
-        <task id="0" uid="5be27a7880934d05bf2a6c18f8a2f568" name="Stakeholder matrix" color="#ffff00" meeting="false" start="2026-10-13" duration="4" complete="100" expand="true">
-            <depend id="1" type="2" difference="0" hardness="Strong"/>
-        </task>
+        <task id="0" uid="5be27a7880934d05bf2a6c18f8a2f568" name="Stakeholder matrix" color="#ffff00" meeting="false" start="2026-10-13" duration="4" complete="100" expand="true"/>
         <task id="1" uid="88692ce986bf47b0bb05b3dd1ecf76b7" name="Project Charter" color="#3333ff" meeting="false" start="2026-10-19" duration="1" complete="100" expand="true"/>
         <task id="2" uid="85f012eb16294444abce5c426e18d87a" name="WBS" color="#009999" meeting="false" start="2026-10-23" duration="1" complete="100" expand="true"/>
         <task id="3" uid="3769431c80ba4baea160d21062e5643f" name="Gantt Diagram" color="#ccccff" meeting="false" start="2026-10-23" duration="18" complete="100" expand="true"/>
@@ -52,8 +50,9 @@
         <task id="9" uid="6c7d30243f4047fda809c28d1227207d" name="Swot Analysis" meeting="false" start="2026-11-10" duration="1" complete="100" expand="true"/>
         <task id="10" uid="b0005893979345808f2aa52d663800b5" name="Cost Estimation" color="#33ffff" meeting="false" start="2026-11-13" duration="3" complete="100" expand="true"/>
         <task id="11" uid="55dd76215dd14d08ae20c4e5c6c096f9" name="GitHub" color="#ffccff" meeting="false" start="2026-11-13" duration="1" complete="100" expand="true"/>
+        <task id="14" uid="797695c4281447eeb87b78f5c3ba2586" name="GitHub Updating" meeting="false" start="2026-11-13" duration="21" complete="70" expand="true"/>
         <task id="12" uid="81ea268cb84a4557a4c726c40240d534" name="System Architecture Diagram" color="#ccffcc" meeting="false" start="2026-11-20" duration="3" complete="100" expand="true"/>
-        <task id="13" uid="cc4327f92c2c46eea1c0f0011638db72" name="Project Presentation" color="#ff3333" meeting="false" start="2026-11-27" duration="3" complete="50" expand="true"/>
+        <task id="13" uid="cc4327f92c2c46eea1c0f0011638db72" name="Project Presentation" color="#ff3333" meeting="false" start="2026-12-09" duration="3" complete="70" expand="true"/>
     </tasks>
     <resources>
         <resource id="0" name="Castorina Mirko" function="1" contacts="" phone=""/>
