@@ -12,8 +12,25 @@
 .home-concerts__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .home-concerts__title { color: var(--text-on-dark); }
 .home-concerts__arrows { display: flex; gap: 12px; flex: none; }
-.slider { width: 100%; overflow: hidden; }
-.slider__track { display: flex; gap: 24px; transition: transform .45s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+.slider {
+  /* Native horizontal scrolling: two-finger trackpad swipes, Shift + mouse wheel
+     and touch swipes all work without JS. overscroll-behavior-x stops a swipe that
+     reaches the end from turning into the browser's back/forward gesture.
+     The vertical padding/negative margin leaves room for the card hover lift. */
+  width: 100%; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 12px 0 36px; margin: -12px 0 -36px;
+}
+.slider::-webkit-scrollbar { display: none; }
+.slider:focus-visible { outline: 2px solid var(--accent-sky); outline-offset: 4px; border-radius: var(--radius-lg); }
+.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.is-dragging a { pointer-events: none; }
+.slider__track { display: flex; gap: 24px; }
+.slider__track > * { scroll-snap-align: start; flex: none; }
+/* Every horizontal strip (mobile layouts) gets the same trackpad/touch behaviour */
+.voice-card__members, .covers__grid, .project__members-scroll { overscroll-behavior-x: contain; }
+.is-draggable { cursor: grab; }
 .home-concerts__bottom { display: flex; align-items: center; justify-content: space-between; }
 .dots { display: flex; align-items: center; gap: 8px; }
 .dots button { width: 8px; height: 8px; border-radius: 4px; background: var(--border-on-dark); transition: width .25s ease, background-color .25s ease; }
@@ -205,10 +222,7 @@
 
 @media (max-width: 1023px) {
   .home-concerts__arrows { display: none; }
-  .slider { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding-left: var(--gutter); }
-  .slider::-webkit-scrollbar { display: none; }
-  .slider__track { transform: none !important; }
-  .concert-card { scroll-snap-align: start; }
+  .slider { width: auto; margin: -12px calc(-1 * var(--gutter)) -36px; padding: 12px var(--gutter) 36px; scroll-padding-left: var(--gutter); }
   .home-director__inner, .dir-hero__inner, .project__row, .dir-story__inner { flex-direction: column; align-items: stretch; }
   .project--alt .project__row { flex-direction: column-reverse; }
   .home-director__photo, .dir-hero__photo, .project__cover { width: 100%; }

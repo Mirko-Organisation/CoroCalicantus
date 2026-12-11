@@ -56,6 +56,21 @@ changes everywhere. No orange is used anywhere.
 - under 1024px: mobile header with hamburger menu
 - under 768px: mobile layout from "📱 Sito – Mobile v2", 20px margin
 
+## Scrolling sideways (trackpad, mouse, touch, keyboard)
+
+Everything that moves sideways (the Home concert carousel and, on small screens,
+the project covers, the choir members and the project members) is a native
+horizontal scroller with scroll-snap, so:
+
+- **Laptop trackpad:** a two-finger swipe left/right scrolls it and stops on a card.
+  A vertical swipe still scrolls the page, and `overscroll-behavior-x: contain`
+  stops a swipe at the end from triggering the browser's back/forward gesture.
+- **Mouse:** Shift + wheel scrolls sideways, you can click-and-drag (a drag never
+  opens the card), and the carousel has arrow buttons and dots.
+- **Keyboard:** the carousel can be focused with Tab; Left/Right move one card,
+  Home/End jump to the first/last.
+- **Phone/tablet:** normal touch swipe.
+
 ## Known differences from Figma / what is left
 
 - The IT/EN switch is in the desktop header (the desktop Figma has none; the mobile
