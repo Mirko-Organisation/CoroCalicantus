@@ -1,0 +1,67 @@
+# Coro Calicantus · website draft (static)
+
+Visual draft of the new Coro Calicantus site, built from the Figma file
+"🖥️ Sito – Desktop (prototipo) v2" (desktop) and "📱 Sito – Mobile v2" (mobile),
+using the colour collection "Calicantus / Colori v2".
+
+This is a **look-only draft**: there is no database, no backend, no login logic
+and no forms. Buttons such as "Accedi", "Filtra" or "Modifica" only show how the
+page will look (Accedi simply opens the dashboard mock).
+
+## How to open it
+
+- Double-click `index.html`, or
+- from this folder run `python3 -m http.server 8000` and open http://localhost:8000
+
+No build step and no dependencies: plain HTML, CSS and a small vanilla JS file.
+Fonts are self-hosted, so it also works offline.
+
+## Structure
+
+```
+src/
+  index.html             Home
+  il-coro.html           Il coro (storia + voci)
+  concerti.html          Concerti (prossimo concerto + archivio)
+  progetti.html          Progetti (copertine + schede)
+  direttore.html         Direttore
+  contatti.html          Contatti (only contact details, no form)
+  area-riservata.html    Login (visual mock)
+  admin-dashboard.html   Admin dashboard (visual mock)
+  en/                    English placeholders (one per public page)
+  css/
+    fonts.css            @font-face for Cormorant Garamond + DM Sans
+    tokens.css           Figma variables -> CSS custom properties (colours, type, spacing, radii)
+    base.css             reset, container, type styles (display, heading, eyebrow, body)
+    components.css       header, nav, IT/EN switch, mobile menu, buttons, cards, rows, footer
+    pages.css            page-specific layouts + tablet/mobile overrides
+  js/main.js             mobile menu (open/close, Esc, focus) + Home concert slider
+  assets/
+    img/logo.png         logo exported from Figma
+    icons/*.svg          icons exported from Figma
+    fonts/*.woff2        self-hosted web fonts
+```
+
+## Tokens
+
+`css/tokens.css` mirrors "Calicantus / Colori v2" one to one (for example
+`--bg-navy` = bg/navy #003152, `--accent-green` = accent/grenn #4A6F43,
+`--accent-highlight` = accent/highlight #D2DFB3). Change a colour there and it
+changes everywhere. No orange is used anywhere.
+
+## Breakpoints
+
+- 1200px and up: desktop layout (Figma frame 1440, 80px side margin)
+- 1024–1199px: tablet, 40px margin
+- under 1024px: mobile header with hamburger menu
+- under 768px: mobile layout from "📱 Sito – Mobile v2", 20px margin
+
+## Known differences from Figma / what is left
+
+- The IT/EN switch is in the desktop header (the desktop Figma has none; the mobile
+  design has it). English pages are placeholders.
+- The Concerti filters, the login form and the dashboard buttons do nothing yet.
+- "Progetto D" has no scheda in Figma, so its cover is not linked.
+- All photos are placeholders (light blue boxes) as in Figma.
+- Later: move these templates into a WordPress theme, real content, EN texts,
+  database, roles and login, cookie banner and privacy policy.

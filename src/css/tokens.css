@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Design tokens — taken 1:1 from the Figma variable collection
+   "Calicantus / Colori v2" + "Calicantus / Spazi" and the v2 text styles.
+   Figma names are kept in the comments (including the original typos
+   bg/anvy-deep and accent/grenn) so the two can be matched later in WordPress.
+   ========================================================================== */
+:root {
+  /* ---- Colours (Calicantus / Colori v2) ---- */
+  --bg-cream: #fbfff3;            /* bg/cream */
+  --bg-surface: #ffffff;          /* bg/surface */
+  --bg-navy: #003152;             /* bg/navy */
+  --bg-navy-deep: #052036;        /* bg/anvy-deep */
+
+  --text-ink: #1b3015;            /* text/ink */
+  --text-muted: #556b52;          /* text/muted */
+  --text-on-dark: #d2dfb3;        /* text/on-dark */
+  --text-on-dark-muted: #9ec2b5;  /* text/on-dark-muted */
+  --text-on-accent: #fbfff3;      /* text/on-accent */
+
+  --accent-green: #4a6f43;        /* accent/grenn */
+  --accent-highlight: #d2dfb3;    /* accent/highlight (V6) */
+  --accent-sage: #9ec2b5;         /* accent/sage (VT) */
+  --accent-sky: #92b2d4;          /* accent/sky (B5) */
+  --accent-lightblue-soft: #e6f1f4; /* accent/lightblue-soft (B6) */
+
+  --border-line: #556b52;         /* border/line */
+  --border-line-soft: #556b5273;  /* border/line-soft (45% alpha) */
+  --border-on-dark: #5d80aa;      /* border/on-dark */
+
+  /* ---- Typography ---- */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Display/XL 84 · Display/L 56 · Heading/M 36 · Heading/S 26 · Quote 30 */
+  --fs-display-xl: 84px;  --lh-display-xl: 1.02; --ls-display-xl: -0.84px;
+  --fs-display-l: 56px;   --lh-display-l: 1.08;  --ls-display-l: -0.28px;
+  --fs-heading-m: 36px;   --lh-heading-m: 1.18;
+  --fs-heading-s: 26px;   --lh-heading-s: 1.24;
+  --fs-quote: 30px;       --lh-quote: 1.35;
+  /* Body/L 18 · Body/M 16 · Body/S 14 · Label/Nav 15 · Label/Button 15 · Eyebrow 12 */
+  --fs-body-l: 18px;      --lh-body-l: 1.6;
+  --fs-body-m: 16px;      --lh-body-m: 1.6;
+  --fs-body-s: 14px;      --lh-body-s: 1.5;
+  --fs-label: 15px;       --lh-label: 1.3;
+  --fs-eyebrow: 12px;     --lh-eyebrow: 1.3;  --ls-eyebrow: 1.68px;
+  /* Mobile text styles */
+  --fs-m-display: 40px;   --lh-m-display: 1.1;
+  --fs-m-heading-l: 32px; --lh-m-heading-l: 1.15;
+  --fs-m-heading-m: 24px; --lh-m-heading-m: 1.2;
+  --fs-m-quote: 22px;     --lh-m-quote: 1.3;
+
+  /* ---- Spacing (Calicantus / Spazi) ---- */
+  --space-2: 2px;  --space-4: 4px;  --space-8: 8px;  --space-12: 12px;
+  --space-16: 16px; --space-20: 20px; --space-24: 24px; --space-32: 32px;
+  --space-40: 40px; --space-48: 48px; --space-64: 64px;
+
+  /* ---- Radii ---- */
+  --radius-sm: 8px;   --radius-10: 10px; --radius-md: 12px; --radius-14: 14px;
+  --radius-lg: 16px;  --radius-xl: 20px; --radius-2xl: 24px; --radius-3xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --page-max: 1440px;     /* Figma desktop frame */
+  --gutter: 80px;         /* desktop side padding */
+  --shadow-card: 0 16px 48px rgba(59, 36, 64, 0.08);
+}
+
+@media (max-width: 1199px) { :root { --gutter: 40px; } }
+@media (max-width: 767px)  { :root { --gutter: 20px; } }

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Area riservata — Coro Calicantus</title>
+  <meta name="description" content="Bozza visiva della dashboard di amministrazione.">
+  <meta name="robots" content="noindex, nofollow"><!-- draft: remove at launch -->
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <div class="admin">
+    <aside class="admin-sidebar" aria-label="Menu amministrazione">
+      <a class="admin-sidebar__logo" href="index.html"><img src="assets/img/logo.png" alt="Coro Calicantus — vai al sito" width="139" height="77"></a>
+      <nav class="admin-menu">
+          <a href="#" aria-current="page">Dashboard</a>
+          <a href="#">Concerti</a>
+          <a href="#">Progetti</a>
+          <a href="#">Pagine del sito</a>
+          <a href="#">Componenti del coro</a>
+          <a href="#">Contatti</a>
+          <a href="#">Impostazioni</a>
+      </nav>
+      <div class="admin-sidebar__spacer"></div>
+      <div class="admin-user">
+        <img src="assets/icons/avatar.svg" alt="" width="36" height="36">
+        <div><p class="admin-user__name">Amministratore</p><a class="admin-user__out" href="area-riservata.html">Esci</a></div>
+      </div>
+    </aside>
+
+    <header class="admin-mobilebar">
+      <span class="admin-mobilebar__title">Area riservata</span>
+      <div class="admin-mobilebar__actions">
+        <a class="icon-btn" href="area-riservata.html" aria-label="Profilo · Esci"><img src="assets/icons/user-ondark.svg" alt="" width="24" height="24"></a>
+        <a class="icon-btn" href="index.html" aria-label="Menu"><img src="assets/icons/menu-ondark.svg" alt="" width="24" height="24"></a>
+      </div>
+    </header>
+
+    <main class="admin-main" id="main">
+      <div class="admin-top">
+        <div class="admin-top__title">
+          <h1 class="display-l text-ink">Dashboard</h1>
+          <p class="body-m text-muted">Benvenuto! Da qui gestisci i contenuti del sito.</p>
+        </div>
+        <div class="admin-top__actions">
+          <a class="btn btn--secondary" href="index.html">Vai al sito ↗</a>
+          <a class="btn btn--primary" href="#">+ Nuovo concerto</a>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Statistiche">
+          <div class="stat"><p class="eyebrow eyebrow--muted">Concerti in programma</p><p class="stat__value">3</p></div>
+          <div class="stat"><p class="eyebrow eyebrow--muted">Concerti in archivio</p><p class="stat__value">24</p></div>
+          <div class="stat"><p class="eyebrow eyebrow--muted">Progetti</p><p class="stat__value">4</p></div>
+          <div class="stat"><p class="eyebrow eyebrow--muted">Coristi</p><p class="stat__value">22</p></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-conc">
+        <div class="panel__head">
+          <h2 class="heading-s text-ink" id="h-conc">Concerti</h2>
+          <span class="search-box">🔍  Cerca concerto…</span>
+        </div>
+        <div class="field admin-m-only"><label class="field__label" for="a-q">Cerca</label><input class="field__input" id="a-q" type="search" placeholder="🔍  Cerca concerto…"></div>
+        <table class="admin-table">
+          <colgroup><col class="c-name"><col class="c-date"><col class="c-place"><col class="c-state"><col></colgroup>
+          <thead><tr><th scope="col">Nome</th><th scope="col">Data e ora</th><th scope="col">Luogo</th><th scope="col">Stato</th><th scope="col">Azioni</th></tr></thead>
+          <tbody>
+              <tr><td class="t-name">Concerto di Santo Stefano</td><td>26/12/2025 · 18:00</td><td>Chiesa di S. Carlo</td><td><span class="status status--draft">Bozza</span></td><td><div class="row-actions"><a href="#">Modifica</a><a href="#">Elimina</a></div></td></tr>
+              <tr><td class="t-name">Canti della tradizione</td><td>20/12/2025 · 20:45</td><td>Auditorium, Trento</td><td><span class="status">Pubblicato</span></td><td><div class="row-actions"><a href="#">Modifica</a><a href="#">Elimina</a></div></td></tr>
+              <tr><td class="t-name">Concerto di Natale</td><td>14/12/2025 · 17:00</td><td>Chiesa arcipretale</td><td><span class="status">Pubblicato</span></td><td><div class="row-actions"><a href="#">Modifica</a><a href="#">Elimina</a></div></td></tr>
+              <tr><td class="t-name">Rassegna corale d'Avvento</td><td>06/12/2025 · 20:30</td><td>Teatro comunale</td><td><span class="status">Pubblicato</span></td><td><div class="row-actions"><a href="#">Modifica</a><a href="#">Elimina</a></div></td></tr>
+          </tbody>
+        </table>
+        <div class="admin-cards">
+            <article class="admin-card">
+              <div class="admin-card__top"><h3>Concerto di Santo Stefano</h3><span class="status status--draft">Bozza</span></div>
+              <p class="body-s text-muted">26/12/2025 · 18:00 · Chiesa di S. Carlo</p>
+              <div class="admin-card__actions"><a class="btn btn--secondary" href="#">Modifica</a><a class="ghost" href="#">Elimina</a></div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card__top"><h3>Canti della tradizione</h3><span class="status">Pubblicato</span></div>
+              <p class="body-s text-muted">20/12/2025 · 20:45 · Auditorium, Trento</p>
+              <div class="admin-card__actions"><a class="btn btn--secondary" href="#">Modifica</a><a class="ghost" href="#">Elimina</a></div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card__top"><h3>Concerto di Natale</h3><span class="status">Pubblicato</span></div>
+              <p class="body-s text-muted">14/12/2025 · 17:00 · Chiesa arcipretale</p>
+              <div class="admin-card__actions"><a class="btn btn--secondary" href="#">Modifica</a><a class="ghost" href="#">Elimina</a></div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card__top"><h3>Rassegna corale d'Avvento</h3><span class="status">Pubblicato</span></div>
+              <p class="body-s text-muted">06/12/2025 · 20:30 · Teatro comunale</p>
+              <div class="admin-card__actions"><a class="btn btn--secondary" href="#">Modifica</a><a class="ghost" href="#">Elimina</a></div>
+            </article>
+        </div>
+      </section>
+
+      <div class="admin-boxes">
+        <section class="admin-projects" aria-labelledby="h-proj">
+          <div class="admin-projects__head"><h2 class="heading-s text-ink" id="h-proj">Progetti</h2><a class="admin-projects__new" href="#">+ Nuovo progetto</a></div>
+          <ul>
+            <li><span>Progetto A · 2024–2025</span><a href="#">Modifica</a></li>
+            <li><span>Progetto B · 2023</span><a href="#">Modifica</a></li>
+            <li><span>Progetto C · 2021–2022</span><a href="#">Modifica</a></li>
+          </ul>
+        </section>
+        <section class="admin-more" aria-labelledby="h-more">
+          <h2 class="heading-s" id="h-more">Altre funzionalità</h2>
+          <p class="body-s">Spazio riservato alle funzioni di amministrazione che verranno definite in seguito.</p>
+        </section>
+      </div>
+    </main>
+
+    <nav class="admin-tabbar" aria-label="Sezioni amministrazione">
+      <a href="#" aria-current="page"><img src="assets/icons/tab-grid.svg" alt="" width="24" height="24">Dashboard</a>
+      <a href="#"><img src="assets/icons/tab-calendar.svg" alt="" width="24" height="24">Concerti</a>
+      <a href="#"><img src="assets/icons/tab-folder.svg" alt="" width="24" height="24">Progetti</a>
+      <a href="#"><img src="assets/icons/tab-more.svg" alt="" width="24" height="24">Altro</a>
+    </nav>
+  </div>
+</body>
+</html>
