@@ -53,6 +53,8 @@
 .ph--round { border-radius: 50%; }
 .ph--flat { border-radius: 0; }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph--photo { display: block; }
+.ph--photo::before { content: none; }
 
 /* ---------- Header (110:2207) ---------- */
 .site-header { background: var(--bg-cream); border-bottom: 1px solid var(--border-line-soft); position: relative; z-index: 20; }

@@ -26,7 +26,7 @@ src/
   progetti.html          Progetti (copertine + schede)
   direttore.html         Direttore
   contatti.html          Contatti (only contact details, no form)
-  galleria.html           Galleria (all 173 images from the old site)
+  galleria.html           Galleria (120 images from the old site)
   area-riservata.html    Login (visual mock)
   admin-dashboard.html   Admin dashboard (visual mock)
   en/                    English placeholders (one per public page)
@@ -88,9 +88,8 @@ horizontal scroller with scroll-snap, so:
 
 ## Galleria
 
-`galleria.html` shows every image found on the old corocalicantus.it site (list in
+`galleria.html` shows 120 images from the old corocalicantus.it site (full list in
 `../archive/images.csv`, originals in `../archive/images/`), grouped as Concerti,
-Progetti, Altre foto dal vecchio sito and Grafica e loghi. The groups were made
-automatically: a few photos may be in the wrong group, and two images in
-"Grafica e loghi" are free sample photos from the old theme, not choir photos.
-The English pages do not have a Gallery link yet.
+Progetti and Foto del coro. Logos, backgrounds, theme sample photos, the old
+year tiles of the Progetti page and duplicate copies were left out (originals
+are still in `../archive/images/`). The English pages do not have a Gallery link yet.
