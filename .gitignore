@@ -53,3 +53,13 @@ $RECYCLE.BIN/
 *.old
 *.orig
 *.temp
+
+# ==============================
+# Secrets and archives (never commit)
+# ==============================
+.env
+.env.*
+config.php
+config.local.php
+*.zip
+error_log
