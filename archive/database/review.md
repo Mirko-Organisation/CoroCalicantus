@@ -45,6 +45,7 @@ Notes: "IXX" is how Italia Cori writes it (XIX is the correct Roman numeral). Fo
 ## Other small things to fill in or confirm
 
 - City missing for 3 old posts: *Inaugurazione* (15 Oct 2022, "nuova biblioteca viale Garibaldi"), *Garda Expo* (22 Oct 2022), *FOREST CAN'T* (5 Aug 2023, Bedelpian).
+- *Concerto Atmosfere*: date set to **12 May 2019**, 21:00, Chiesa di Canale (your decision, 17 Dec 2026). The old data said 12 Mar 2019; the old post's date and poster say 12 May.
 - *Mondi Corali* (20 Mar 2019) has time 11:00, which looks like a default value.
 - Italia Cori lists two events twice (InCanto a Castello 25 Aug 2024, Festival Cori Polifonici Lavis 25 May 2025). Each is one row; the second id is kept in `italiacori_alt_ids`.
 - *IN CORO ANCH'IO - corso* (Italia Cori, 1 Feb 2023) and the old post *workshop In Coro Anch'io* (1 Apr 2023) are kept as two separate events.
