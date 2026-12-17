@@ -9,7 +9,8 @@ Generated 2026-12-16 from the old WordPress database dump (15 Dec 2026) and the 
 | `concerts.csv` | 122 concerts, one row per event date, sorted by date. Opens in Excel or Google Sheets. |
 | `projects.csv` | 23 projects (old "Progetti" posts). |
 | `media.csv` | 77 images of the old posts (cover + attached), with their URL on the old site. |
-| `archive_import_mysql.sql` | **The database.** Creates the 3 tables (`projects`, `concerts`, `media`) and inserts all rows. For Hostinger phpMyAdmin (MySQL/MariaDB, utf8mb4). Tested on MariaDB 10.11: imports without errors, also a second time. |
+| `member_documents.csv` | 63 internal files of the old Area Riservata (52 PDFs, 1 .doc, 10 song recordings), added 17 Dec 2026. Members only. |
+| `archive_import_mysql.sql` | **The database.** Creates the 4 tables (`projects`, `concerts`, `media`, `member_documents`) and inserts all rows. For Hostinger phpMyAdmin (MySQL/MariaDB, utf8mb4). Tested on MariaDB 10.11: imports without errors, also a second time. |
 | `supabase version (not used)/` | The earlier PostgreSQL version, kept only for reference. |
 
 ## How the 122 concerts were built
@@ -70,5 +71,7 @@ Notes: "IXX" is how Italia Cori writes it (XIX is the correct Roman numeral). Fo
 ### Kept aside, not imported (your decision)
 
 - **13 old pages** (Home, il Coro, Direttore, Contatti, Privacy Policy, Area Riservata and login pages). The texts of *il Coro* and *Direttore* may be useful for the new About Us page.
-- **53 PDFs and 10 videos in the old "Area Riservata"**: statutes, meeting minutes, board roles, regulations, director's CV. They are internal documents for the members area, not archive content. One of them is a scan of a person's identity card and one is a privacy form: these should not be moved to the new site.
+- **Area Riservata files: now in the table `member_documents`** (your decision, 17 Dec 2026): 63 rows = 52 PDFs (statutes, regulations, meeting minutes, board roles, registrations, privacy form, 2 CVs), the 2012 regulations (.doc) and 10 mp4 recordings of the choir's songs. Members only, never public. The files themselves are still in the old `wp-content/uploads` folder (`file_path`); copy it before WordPress is removed. **Left out on purpose:** the scan of a person's identity card (personal data).
+- **Deleted from the archive (your decision, 17 Dec 2026):** the 8 tutorial videos about the old site's admin (02-Home … 09-Usuarios, in Portuguese) and the loose video *Un bacio a mezzanotte*. They are not in the database and were never downloaded.
+- **Home page news link kept:** the Google Drive video "Il dietro le quinte" is now a link in the footer of every page.
 - **103 images not used by any post** (old page and layout images).
