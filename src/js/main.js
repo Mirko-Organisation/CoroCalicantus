@@ -96,7 +96,11 @@
       cards.forEach(function (c, i) { var d = Math.abs(posOf(i) - viewport.scrollLeft); if (d < dist) { dist = d; best = i; } });
       return best;
     };
+    // arrows and dots only when there is something to scroll to
+    var controls = Array.prototype.slice.call(root.querySelectorAll('[data-slider-controls]'));
     var paint = function () {
+      var canScroll = maxScroll() > 1;
+      controls.forEach(function (el) { el.hidden = !canScroll; });
       dots.forEach(function (d, i) { d.setAttribute('aria-current', i === index ? 'true' : 'false'); });
       if (prev) prev.disabled = viewport.scrollLeft <= 1;
       if (next) next.disabled = viewport.scrollLeft >= maxScroll() - 1;

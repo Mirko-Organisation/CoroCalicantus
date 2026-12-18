@@ -1,51 +1,59 @@
-# Coro Calicantus · website draft (static)
+# Coro Calicantus · website (PHP + MySQL)
 
-Visual draft of the new Coro Calicantus site, built from the Figma file
-"🖥️ Sito – Desktop (prototipo) v2" (desktop) and "📱 Sito – Mobile v2" (mobile),
-using the colour collection "Calicantus / Colori v2".
+The Italian pages are PHP and read concerts and projects from the MySQL
+database on Hostinger (`u639735741_coro`). The look is the one of the
+Figma draft ("🖥️ Sito – Desktop (prototipo) v2", "📱 Sito – Mobile v2").
+English pages (`en/`) are still static placeholders.
 
-This is a **look-only draft**: there is no database, no backend, no login logic
-and no forms. Buttons such as "Accedi", "Filtra" or "Modifica" only show how the
-page will look (Accedi simply opens the dashboard mock).
+## Database connection
 
-## How to open it
+The password is **not** in this folder. Every page loads `inc/bootstrap.php`,
+which reads `private/config.php` on the server (outside the web root):
+`../private/config.php` (public_html_copy, live site) or
+`../../private/config.php` (public_html/test). The file returns
+`['host' => '127.0.0.1', 'port' => 3306, 'name' => ..., 'user' => ..., 'pass' => ...]`.
+All queries are prepared statements (PDO). If the database is down, the pages
+show a short message instead of an error.
 
-- Double-click `index.html`, or
-- from this folder run `python3 -m http.server 8000` and open http://localhost:8000
-
-No build step and no dependencies: plain HTML, CSS and a small vanilla JS file.
-Fonts are self-hosted, so it also works offline.
-
-## Structure
+## Pages
 
 ```
 src/
-  index.html             Home
-  il-coro.html           Il coro (storia + voci)
-  concerti.html          Concerti (prossimo concerto + archivio)
-  progetti.html          Progetti (copertine + schede)
-  direttore.html         Direttore
-  contatti.html          Contatti (only contact details, no form)
-  galleria.html           Galleria (120 images from the old site)
-  area-riservata.html    Login (visual mock)
-  admin-dashboard.html   Admin dashboard (visual mock)
-  en/                    English placeholders (one per public page)
-  css/
-    fonts.css            @font-face for Cormorant Garamond + DM Sans
-    tokens.css           Figma variables -> CSS custom properties (colours, type, spacing, radii)
-    base.css             reset, container, type styles (display, heading, eyebrow, body)
-    components.css       header, nav, IT/EN switch, mobile menu, buttons, cards, rows, footer
-    pages.css            page-specific layouts + tablet/mobile overrides
-    gallery.css          Galleria grid, filter buttons, enlarged view
-  js/main.js             mobile menu (open/close, Esc, focus) + Home concert slider
-  js/galleria.js          Galleria filters + enlarged view (arrows, keys, swipe, Esc)
-  assets/
-    img/logo.png         logo exported from Figma
-    img/gallery/thumbs/  small WebP previews (max 480px) shown in the grid
-    img/gallery/large/   WebP images (max 1600px) shown when a photo is enlarged
-    icons/*.svg          icons exported from Figma
-    fonts/*.woff2        self-hosted web fonts
+  index.php              Home: next concerts (today or later, max 6) from table concerts
+  concerti.php           next concert + archive; filters by text and dates,
+                         Prossimi / Passati switch (live with js/concerti.js,
+                         and also without JavaScript via the Filtra button)
+  progetti.php           one cover per project, then one section per project (table projects)
+  il-coro.php, direttore.php, contatti.php, galleria.php   static text
+  area-riservata.php     login: checks table utenti (password_verify), CSRF token
+  admin-dashboard.php    only for logged-in users: welcome + Esci (for now)
+  logout.php             Esci (POST + CSRF)
+  crea-hash.php          ONE-OFF tool to make a password hash: delete after use
+  inc/                   shared PHP (not reachable from the browser)
+    bootstrap.php        database, escaping, Italian dates, search, images
+    layout.php           <head>, header, mobile menu, footer
+    auth.php             session, login check, CSRF
+  en/                    English placeholders (static .html)
+  css/                   fonts, tokens, base, components, pages, gallery
+  js/main.js             mobile menu + Home concert slider (arrows/dots hide when not needed)
+  js/concerti.js         live filters on the Concerti page
+  js/galleria.js         Galleria filters + enlarged view
+  assets/                logo, icons, fonts, gallery images (WebP)
 ```
+
+Old `.html` addresses are sent to the `.php` pages by `.htaccess` (301).
+
+## Images
+
+The database keeps the old WordPress path of each poster (e.g.
+`2024/11/locandina.jpg`). `inc/bootstrap.php` finds the copy in
+`assets/img/gallery/large/` (named `2024-11-locandina.webp`). Concerts whose
+poster is only on Italia Cori show the grey placeholder.
+
+## Users of the reserved area
+
+Table `utenti` (see `archive/database/utenti.sql`): username, password_hash
+(PHP `password_hash`, never the clear password), ruolo (admin / socio).
 
 ## Tokens
 
@@ -76,19 +84,15 @@ horizontal scroller with scroll-snap, so:
   Home/End jump to the first/last.
 - **Phone/tablet:** normal touch swipe.
 
-## Known differences from Figma / what is left
+## What is left
 
-- The IT/EN switch is in the desktop header (the desktop Figma has none; the mobile
-  design has it). English pages are placeholders.
-- The Concerti filters, the login form and the dashboard buttons do nothing yet.
-- "Progetto D" has no scheda in Figma, so its cover is not linked.
-- All photos are placeholders (light blue boxes) as in Figma.
-- Later: move these templates into a WordPress theme, real content, EN texts,
-  database, roles and login, cookie banner and privacy policy.
+- English pages are placeholders; the IT/EN switch is in the desktop header.
+- Admin area: only the welcome page for now (managing concerts/projects comes later).
+- Member photos/names, cookie banner and privacy policy are still to do.
 
 ## Galleria
 
-`galleria.html` shows 120 images from the old corocalicantus.it site (full list in
+`galleria.php` shows 120 images from the old corocalicantus.it site (full list in
 `../archive/images.csv`, originals in `../archive/images/`), grouped as Concerti,
 Progetti and Foto del coro. Logos, backgrounds, theme sample photos, the old
 year tiles of the Progetti page and duplicate copies were left out (originals

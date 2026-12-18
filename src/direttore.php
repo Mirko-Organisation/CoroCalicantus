@@ -1,62 +1,15 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Il direttore — Coro Calicantus</title>
-  <meta name="description" content="Il maestro del Coro Calicantus: storia personale, percorso musicale e galleria.">
-  <meta name="robots" content="noindex, nofollow"><!-- draft: remove at launch -->
-  <link rel="icon" href="assets/img/logo.png">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Vai al contenuto</a>
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="site-header__logo" href="index.html" aria-label="Coro Calicantus — Home"><img src="assets/img/logo.png" alt="Coro Calicantus" width="128" height="71"></a>
-      <nav aria-label="Menu principale">
-        <div class="nav">
-          <a class="nav__link" href="il-coro.html">Il coro</a>
-          <a class="nav__link" href="concerti.html">Concerti</a>
-          <a class="nav__link" href="progetti.html">Progetti</a>
-          <a class="nav__link" href="direttore.html" aria-current="page">Direttore</a>
-          <a class="nav__link" href="galleria.html">Galleria</a>
-          <a class="nav__link" href="contatti.html">Contatti</a>
-        </div>
-      </nav>
-      <div class="site-header__actions">
-        <nav class="lang-switch" aria-label="Lingua / Language"><a href="direttore.html" hreflang="it" lang="it" aria-current="true" aria-label="Italiano">IT</a><a href="en/direttore.html" hreflang="en" lang="en" aria-current="false" aria-label="English">EN</a></nav>
-        <a class="reserved-link" href="area-riservata.html"><img src="assets/icons/lock.svg" alt="" width="16" height="16">Area riservata</a>
-        <button class="icon-btn menu-toggle" type="button" data-menu-open aria-controls="mobile-menu" aria-expanded="false" aria-label="Apri il menu"><img src="assets/icons/menu.svg" alt="" width="24" height="24"></button>
-      </div>
-    </div>
-  </header>
+<?php
+/* Il direttore: static content (no database). */
+require __DIR__ . '/inc/bootstrap.php';
+require __DIR__ . '/inc/layout.php';
 
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
-    <div class="mobile-menu__bar">
-      <span class="mobile-menu__brand">Coro Calicantus</span>
-      <button class="icon-btn" type="button" data-menu-close aria-label="Chiudi il menu"><img src="assets/icons/close.svg" alt="" width="24" height="24"></button>
-    </div>
-    <nav class="mobile-menu__nav" aria-label="Menu">
-      <a class="mobile-menu__link" href="il-coro.html">Il coro</a>
-      <a class="mobile-menu__link" href="concerti.html">Concerti</a>
-      <a class="mobile-menu__link" href="progetti.html">Progetti</a>
-      <a class="mobile-menu__link" href="direttore.html" aria-current="page">Direttore</a>
-      <a class="mobile-menu__link" href="galleria.html">Galleria</a>
-      <a class="mobile-menu__link" href="contatti.html">Contatti</a>
-    </nav>
-    <div class="mobile-menu__foot">
-      <div class="mobile-menu__lang"><span>Lingua del sito</span><nav class="lang-switch lang-switch--dark" aria-label="Lingua / Language"><a href="direttore.html" hreflang="it" lang="it" aria-current="true" aria-label="Italiano">IT</a><a href="en/direttore.html" hreflang="en" lang="en" aria-current="false" aria-label="English">EN</a></nav></div>
-      <a class="btn btn--highlight btn--block" href="area-riservata.html">Area riservata <img src="assets/icons/arrow-navy.svg" alt="" width="18" height="18"></a>
-      <p class="mobile-menu__contact">info@corocalicantus.it · +39 340 5033614</p>
-    </div>
-  </div>
-
+page_start([
+    'title'       => 'Il direttore — Coro Calicantus',
+    'description' => 'Il maestro del Coro Calicantus: storia personale, percorso musicale e galleria.',
+    'current'     => 'direttore',
+    'en'          => 'en/direttore.html',
+]);
+?>
   <main id="main">
     <section class="dir-hero" aria-labelledby="h1">
       <div class="container dir-hero__inner">
@@ -111,46 +64,4 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__main">
-      <div class="site-footer__cols">
-        <div class="site-footer__col site-footer__col--brand">
-          <div class="site-footer__logo"><img src="assets/img/logo.png" alt="Coro Calicantus" width="128" height="71" loading="lazy"></div>
-          <p>Associazione Musicale Calicantus APS</p>
-          <p class="small">C.F. 96053830228</p>
-          <p class="small">Iscrizione RUNTS del 21/09/2022 sez. B n. repertorio 50233</p>
-        </div>
-        <div class="site-footer__col">
-          <p class="eyebrow">Contatti</p>
-          <a class="site-footer__line" href="tel:+393405033614"><img src="assets/icons/phone-ondark.svg" alt="" width="20" height="20"><span>+39 340 5033614</span></a>
-          <a class="site-footer__line" href="mailto:info@corocalicantus.it"><img src="assets/icons/mail-ondark.svg" alt="" width="20" height="20"><span>info@corocalicantus.it</span></a>
-          <a class="site-footer__line" href="https://drive.google.com/file/d/1WYAfKL371l0MWWVMrLJSYm-AKIf4XXTN/view" target="_blank" rel="noopener"><span>Il dietro le quinte (video)</span></a>
-        </div>
-        <div class="site-footer__col">
-          <p class="eyebrow">Dove siamo</p>
-          <div class="site-footer__line site-footer__line--stack"><img src="assets/icons/pin-ondark.svg" alt="" width="20" height="20"><div class="site-footer__addr site-footer__line--stack"><p>Via Fabio Filzi n. 2</p><p>38057 Pergine Valsugana (TN) – Italia</p></div></div>
-          <p class="small">Prove: lunedì, 20:30 – 22:30</p>
-        </div>
-        <div class="donate-box">
-          <p class="eyebrow">5 × 1000</p>
-          <p>Dona il tuo 5×1000 al coro: ci aiuti a cantare ancora.</p>
-          <p class="donate-box__cf">C.F. 96053830228</p>
-        </div>
-      </div>
-      <div class="site-footer__divider" role="presentation"></div>
-      <div class="sponsors">
-        <p class="eyebrow">Con il sostegno di</p>
-        <div class="sponsor">Logo · Provincia autonoma di Trento</div>
-        <div class="sponsor">Logo · Comune di Pergine Valsugana</div>
-        <div class="sponsor">Logo · Federazione Cori del Trentino</div>
-      </div>
-    </div>
-    <div class="site-footer__legal">
-      <div class="container site-footer__legal-inner">
-        <p class="legal-links"><span>© 2026 Associazione Musicale Calicantus APS</span><span class="sep">  ·  </span><span class="legal-links__policies"><a href="#">Privacy policy</a><span class="sep">  ·  </span><a href="#">Cookie policy</a></span></p>
-        <p>Sito realizzato dagli studenti dell'ITT Buonarroti — Trento</p>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+<?php page_end(); ?>

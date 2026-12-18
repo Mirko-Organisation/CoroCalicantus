@@ -1,0 +1,2 @@
+# Files in inc/ are only included by the pages: never served directly.
+Require all denied

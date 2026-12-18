@@ -1,10 +1,62 @@
+<?php
+/* Coro Calicantus - common page parts: <head>, header, mobile menu, footer.
+   Same markup as the static draft; only the links now point to the .php pages.
+
+   Use in a page:
+     page_start([
+       'title'       => 'Concerti — Coro Calicantus',
+       'description' => '...',
+       'current'     => 'concerti',          // highlighted menu item ('' = none)
+       'en'          => 'en/concerti.html',  // EN version of this page
+       'strong'      => false,               // darker header border (home, galleria)
+       'css'         => ['css/gallery.css'], // extra stylesheets
+       'js'          => ['js/galleria.js'],  // extra scripts
+     ]);
+     ... <main> ...
+     page_end();                             // footer + </body></html>  */
+
+if (!defined('CORO')) { exit; }
+
+const NAV_ITEMS = [
+    'il-coro'   => ['il-coro.php',   'Il coro'],
+    'concerti'  => ['concerti.php',  'Concerti'],
+    'progetti'  => ['progetti.php',  'Progetti'],
+    'direttore' => ['direttore.php', 'Direttore'],
+    'galleria'  => ['galleria.php',  'Galleria'],
+    'contatti'  => ['contatti.php',  'Contatti'],
+];
+
+function page_start(array $o): void
+{
+    $title   = $o['title'] ?? 'Coro Calicantus';
+    $desc    = $o['description'] ?? '';
+    $current = $o['current'] ?? '';
+    $en      = $o['en'] ?? 'en/index.html';
+    $itHref  = $current !== '' && isset(NAV_ITEMS[$current]) ? NAV_ITEMS[$current][0] : ($o['self'] ?? './');
+    $header  = 'site-header' . (!empty($o['strong']) ? ' site-header--strong' : '');
+
+    $nav = '';
+    $mobileNav = '';
+    foreach (NAV_ITEMS as $key => [$href, $label]) {
+        $cur = $key === $current ? ' aria-current="page"' : '';
+        $nav       .= '          <a class="nav__link" href="' . $href . '"' . $cur . '>' . $label . "</a>\n";
+        $mobileNav .= '      <a class="mobile-menu__link" href="' . $href . '"' . $cur . '>' . $label . "</a>\n";
+    }
+    $lang = '<a href="' . e($itHref) . '" hreflang="it" lang="it" aria-current="true" aria-label="Italiano">IT</a>'
+          . '<a href="' . e($en) . '" hreflang="en" lang="en" aria-current="false" aria-label="English">EN</a>';
+
+    $extraCss = '';
+    foreach ($o['css'] ?? [] as $href) { $extraCss .= '  <link rel="stylesheet" href="' . e($href) . '">' . "\n"; }
+    $extraJs = '';
+    foreach ($o['js'] ?? [] as $src) { $extraJs .= '  <script src="' . e($src) . '" defer></script>' . "\n"; }
+    ?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Area riservata — Coro Calicantus</title>
-  <meta name="description" content="Accesso all’area riservata del Coro Calicantus.">
+  <title><?= e($title) ?></title>
+  <meta name="description" content="<?= e($desc) ?>">
   <meta name="robots" content="noindex, nofollow"><!-- draft: remove at launch -->
   <link rel="icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="css/fonts.css">
@@ -12,26 +64,23 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+<?= $extraCss ?>
   <script src="js/main.js" defer></script>
+<?= $extraJs ?>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
-  <header class="site-header">
+  <header class="<?= $header ?>">
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="index.html" aria-label="Coro Calicantus — Home"><img src="assets/img/logo.png" alt="Coro Calicantus" width="128" height="71"></a>
+      <a class="site-header__logo" href="./" aria-label="Coro Calicantus — Home"><img src="assets/img/logo.png" alt="Coro Calicantus" width="128" height="71"></a>
       <nav aria-label="Menu principale">
         <div class="nav">
-          <a class="nav__link" href="il-coro.html">Il coro</a>
-          <a class="nav__link" href="concerti.html">Concerti</a>
-          <a class="nav__link" href="progetti.html">Progetti</a>
-          <a class="nav__link" href="direttore.html">Direttore</a>
-          <a class="nav__link" href="galleria.html">Galleria</a>
-          <a class="nav__link" href="contatti.html">Contatti</a>
+<?= $nav ?>
         </div>
       </nav>
       <div class="site-header__actions">
-        <nav class="lang-switch" aria-label="Lingua / Language"><a href="index.html" hreflang="it" lang="it" aria-current="true" aria-label="Italiano">IT</a><a href="en/index.html" hreflang="en" lang="en" aria-current="false" aria-label="English">EN</a></nav>
-        <a class="reserved-link" href="area-riservata.html"><img src="assets/icons/lock.svg" alt="" width="16" height="16">Area riservata</a>
+        <nav class="lang-switch" aria-label="Lingua / Language"><?= $lang ?></nav>
+        <a class="reserved-link" href="area-riservata.php"><img src="assets/icons/lock.svg" alt="" width="16" height="16">Area riservata</a>
         <button class="icon-btn menu-toggle" type="button" data-menu-open aria-controls="mobile-menu" aria-expanded="false" aria-label="Apri il menu"><img src="assets/icons/menu.svg" alt="" width="24" height="24"></button>
       </div>
     </div>
@@ -43,35 +92,22 @@
       <button class="icon-btn" type="button" data-menu-close aria-label="Chiudi il menu"><img src="assets/icons/close.svg" alt="" width="24" height="24"></button>
     </div>
     <nav class="mobile-menu__nav" aria-label="Menu">
-      <a class="mobile-menu__link" href="il-coro.html">Il coro</a>
-      <a class="mobile-menu__link" href="concerti.html">Concerti</a>
-      <a class="mobile-menu__link" href="progetti.html">Progetti</a>
-      <a class="mobile-menu__link" href="direttore.html">Direttore</a>
-      <a class="mobile-menu__link" href="galleria.html">Galleria</a>
-      <a class="mobile-menu__link" href="contatti.html">Contatti</a>
+<?= $mobileNav ?>
     </nav>
     <div class="mobile-menu__foot">
-      <div class="mobile-menu__lang"><span>Lingua del sito</span><nav class="lang-switch lang-switch--dark" aria-label="Lingua / Language"><a href="index.html" hreflang="it" lang="it" aria-current="true" aria-label="Italiano">IT</a><a href="en/index.html" hreflang="en" lang="en" aria-current="false" aria-label="English">EN</a></nav></div>
-      <a class="btn btn--highlight btn--block" href="area-riservata.html">Area riservata <img src="assets/icons/arrow-navy.svg" alt="" width="18" height="18"></a>
+      <div class="mobile-menu__lang"><span>Lingua del sito</span><nav class="lang-switch lang-switch--dark" aria-label="Lingua / Language"><?= $lang ?></nav></div>
+      <a class="btn btn--highlight btn--block" href="area-riservata.php">Area riservata <img src="assets/icons/arrow-navy.svg" alt="" width="18" height="18"></a>
       <p class="mobile-menu__contact">info@corocalicantus.it · +39 340 5033614</p>
     </div>
   </div>
 
-  <main id="main">
-    <section class="login" aria-labelledby="h1">
-      <div class="login__card">
-        <div class="login__logo"><img src="assets/img/logo.png" alt="Coro Calicantus" width="128" height="71"></div>
-        <h1 class="heading-m text-ink">Area riservata</h1>
-        <p class="body-m text-muted login__intro">Accedi per gestire concerti, progetti e contenuti del sito.</p>
-        <div class="login__spacer" aria-hidden="true"></div>
-        <div class="field"><label class="field__label" for="l-user">Utente</label><input class="field__input" id="l-user" type="text" autocomplete="username" placeholder="Nome utente"></div>
-        <div class="field"><label class="field__label" for="l-pass">Password</label><input class="field__input" id="l-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-        <a class="btn btn--primary btn--block" href="admin-dashboard.html">Accedi</a>
-        <p class="login__note">Password dimenticata? Contatta il presidente.</p>
-      </div>
-    </section>
-  </main>
+<?php
+}
 
+function page_end(string $afterMain = ''): void
+{
+    echo $afterMain;
+    ?>
   <footer class="site-footer">
     <div class="container site-footer__main">
       <div class="site-footer__cols">
@@ -108,10 +144,12 @@
     </div>
     <div class="site-footer__legal">
       <div class="container site-footer__legal-inner">
-        <p class="legal-links"><span>© 2026 Associazione Musicale Calicantus APS</span><span class="sep">  ·  </span><span class="legal-links__policies"><a href="#">Privacy policy</a><span class="sep">  ·  </span><a href="#">Cookie policy</a></span></p>
+        <p class="legal-links"><span>© <?= date('Y') ?> Associazione Musicale Calicantus APS</span><span class="sep">  ·  </span><span class="legal-links__policies"><a href="#">Privacy policy</a><span class="sep">  ·  </span><a href="#">Cookie policy</a></span></p>
         <p>Sito realizzato dagli studenti dell'ITT Buonarroti — Trento</p>
       </div>
     </div>
   </footer>
 </body>
 </html>
+<?php
+}

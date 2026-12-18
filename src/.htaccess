@@ -1,13 +1,27 @@
-# Coro Calicantus - security settings for the static site (2026-12-17)
-# Deployed to public_html/test/.htaccess (test.corocalicantus.it).
+# Coro Calicantus - settings for the site (2026-12-17, PHP pages 2026-12-18).
+# Deployed to public_html/test/.htaccess (test.corocalicantus.it) and public_html_copy.
 
 # No folder listings
 Options -Indexes
 
-# Do not serve notes/docs (README-Site.md etc.)
+# Home page: the PHP version first
+DirectoryIndex index.php index.html
+
+# Do not serve notes/docs (README-Site.md etc.) or PHP error logs
 <FilesMatch "\.(md|log|bak|sql|zip)$">
   Require all denied
 </FilesMatch>
+<Files "error_log">
+  Require all denied
+</Files>
+
+# Old .html addresses -> new .php pages (permanent redirect, keeps old links working).
+# Only the Italian pages in the main folder; en/ stays .html for now.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^(il-coro|concerti|progetti|direttore|galleria|contatti|area-riservata|admin-dashboard)\.html$ /$1.php [R=301,L]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
@@ -16,5 +30,6 @@ Options -Indexes
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   # Own files only; inline style="" attributes are used in a few pages; YouTube embeds allowed.
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+  # form-action 'self': the login form and the Concerti filters send to this site only.
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
