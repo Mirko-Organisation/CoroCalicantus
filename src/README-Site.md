@@ -26,6 +26,7 @@ src/
   progetti.html          Progetti (copertine + schede)
   direttore.html         Direttore
   contatti.html          Contatti (only contact details, no form)
+  galleria.html           Galleria (120 images from the old site)
   area-riservata.html    Login (visual mock)
   admin-dashboard.html   Admin dashboard (visual mock)
   en/                    English placeholders (one per public page)
@@ -35,9 +36,13 @@ src/
     base.css             reset, container, type styles (display, heading, eyebrow, body)
     components.css       header, nav, IT/EN switch, mobile menu, buttons, cards, rows, footer
     pages.css            page-specific layouts + tablet/mobile overrides
+    gallery.css          Galleria grid, filter buttons, enlarged view
   js/main.js             mobile menu (open/close, Esc, focus) + Home concert slider
+  js/galleria.js          Galleria filters + enlarged view (arrows, keys, swipe, Esc)
   assets/
     img/logo.png         logo exported from Figma
+    img/gallery/thumbs/  small WebP previews (max 480px) shown in the grid
+    img/gallery/large/   WebP images (max 1600px) shown when a photo is enlarged
     icons/*.svg          icons exported from Figma
     fonts/*.woff2        self-hosted web fonts
 ```
@@ -80,3 +85,11 @@ horizontal scroller with scroll-snap, so:
 - All photos are placeholders (light blue boxes) as in Figma.
 - Later: move these templates into a WordPress theme, real content, EN texts,
   database, roles and login, cookie banner and privacy policy.
+
+## Galleria
+
+`galleria.html` shows 120 images from the old corocalicantus.it site (full list in
+`../archive/images.csv`, originals in `../archive/images/`), grouped as Concerti,
+Progetti and Foto del coro. Logos, backgrounds, theme sample photos, the old
+year tiles of the Progetti page and duplicate copies were left out (originals
+are still in `../archive/images/`). The English pages do not have a Gallery link yet.
