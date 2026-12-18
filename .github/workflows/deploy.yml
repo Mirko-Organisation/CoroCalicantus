@@ -1,0 +1,50 @@
+# Deploys the website (the src/ folder) to the test site via FTP.
+# The FTP account only reaches public_html/test, so the FTP root is the
+# web root of test.corocalicantus.it.
+# Login data comes from the repository secrets FTP_SERVER, FTP_USERNAME
+# and FTP_PASSWORD (Settings > Secrets and variables > Actions).
+
+name: Deploy to test site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Only one deploy at a time; a newer push waits for the running one.
+concurrency:
+  group: deploy-test-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Upload src/ to test.corocalicantus.it
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Upload files by FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./src/
+          server-dir: ./
+          # No dangerous-clean-slate: files already on the server are never wiped.
+          # src/.htaccess is NOT excluded, so it is uploaded (security headers).
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/archive/**
+            **/*.md
+            **/*.sql
+            **/error_log
+            **/config.php
+            **/.DS_Store
