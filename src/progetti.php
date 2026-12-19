@@ -1,6 +1,6 @@
 <?php
 /* Progetti: all projects from the database, grouped by year (newest first).
-   Top: one button per year. Each year group has its covers, then one section
+   Top: a timeline with one point per year (oldest left, newest right). Each year group has its covers, then one section
    per project with its own text. With JavaScript (js/progetti.js) only the
    chosen year is shown; without it all years are shown one after the other. */
 require __DIR__ . '/inc/bootstrap.php';
@@ -43,14 +43,28 @@ page_start([
 <?php elseif (!$projects): ?>
       <p class="body-l text-muted">Nessun progetto da mostrare.</p>
 <?php else: ?>
-      <p class="body-l text-muted">Scegli un anno, poi clicca su una copertina per leggere la scheda del progetto.</p>
-      <nav class="year-nav" aria-label="Anni dei progetti" data-year-nav>
-<?php $first = true; foreach ($years as $key => $items): ?>
-        <a class="year-nav__link" href="#anno-<?= e($key) ?>" data-year="<?= e($key) ?>"<?= $first ? ' aria-current="true"' : '' ?>><?= e(year_label($key)) ?><span class="year-nav__count"><?= count($items) ?></span></a>
-<?php $first = false; endforeach; ?>
-      </nav>
+      <p class="body-l text-muted">Scegli un anno sulla linea del tempo, poi clicca su una copertina per leggere la scheda del progetto.</p>
 <?php endif; ?>
     </section>
+
+<?php if ($years):
+    $newest = array_key_first($years);
+    $timeline = array_reverse($years, true);   // oldest on the left, newest on the right
+?>
+    <div class="year-picker" data-year-picker>
+      <div class="container year-picker__inner">
+        <button class="year-picker__arrow" type="button" data-year-step="-1" aria-label="Anno precedente" hidden>‹</button>
+        <nav class="year-picker__track" aria-label="Anni dei progetti" data-year-nav>
+          <ol class="year-picker__list">
+<?php foreach ($timeline as $key => $items): ?>
+            <li><a class="year-picker__year" href="#anno-<?= e($key) ?>" data-year="<?= e($key) ?>"<?= $key === $newest ? ' aria-current="true"' : '' ?>><span class="year-picker__dot" aria-hidden="true"></span><span class="year-picker__label"><?= e(year_label((string) $key)) ?></span></a></li>
+<?php endforeach; ?>
+          </ol>
+        </nav>
+        <button class="year-picker__arrow" type="button" data-year-step="1" aria-label="Anno successivo" hidden>›</button>
+      </div>
+    </div>
+<?php endif; ?>
 
 <?php $i = 0; foreach ($years as $key => $items): ?>
     <div class="project-year" id="anno-<?= e($key) ?>" data-year-group="<?= e($key) ?>" aria-labelledby="h-anno-<?= e($key) ?>">
@@ -87,7 +101,7 @@ page_start([
 <?= safe_html($p['description_html']) ?>
 
             </div>
-            <a class="text-link" href="#copertine">↑ Torna agli anni</a>
+            <a class="text-link" href="#copertine-<?= e($key) ?>">↑ Torna alle copertine</a>
           </div>
 <?= $alt ? $photo : '' ?>
         </div>

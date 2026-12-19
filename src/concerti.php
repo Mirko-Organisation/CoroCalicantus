@@ -177,7 +177,10 @@ function archive_list(array $rows, string $view): string
 /* The pop-up used by js/concerti.js (empty until a concert is clicked). */
 $dialog = <<<HTML
   <dialog class="concert-dialog" id="concert-dialog" aria-label="Dettagli del concerto">
-    <button class="concert-dialog__close" type="button" data-dialog-close aria-label="Chiudi">✕</button>
+    <div class="concert-dialog__bar">
+      <p class="concert-dialog__label">Dettagli del concerto</p>
+      <button class="concert-dialog__close" type="button" data-dialog-close aria-label="Chiudi" title="Chiudi (Esc)">✕</button>
+    </div>
     <div class="concert-dialog__body" data-dialog-body></div>
   </dialog>
 

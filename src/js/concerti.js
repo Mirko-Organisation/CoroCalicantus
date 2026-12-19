@@ -150,6 +150,8 @@
     dialog.showModal();
     dialog.scrollTop = 0;
     body.scrollTop = 0;
+    var info = body.querySelector('.concert-detail__info');
+    if (info) info.scrollTop = 0;
   });
   dialog.querySelector('[data-dialog-close]').addEventListener('click', function () { dialog.close(); });
   // a click on the dark background closes the card
