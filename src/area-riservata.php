@@ -17,8 +17,8 @@ if (current_user()) {                       // already logged in
 $error = '';
 $username = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim((string) ($_POST['username'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
+    $username = trim(input_str($_POST, 'username'));
+    $password = input_str($_POST, 'password');
 
     if (!csrf_ok()) {
         $error = 'La pagina è scaduta. Riprova.';

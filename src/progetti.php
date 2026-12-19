@@ -1,7 +1,8 @@
 <?php
-/* Progetti: all projects from the database, newest first.
-   Top: one cover per project (click = jump to its section).
-   Below: one section per project with its own text. */
+/* Progetti: all projects from the database, grouped by year (newest first).
+   Top: one button per year. Each year group has its covers, then one section
+   per project with its own text. With JavaScript (js/progetti.js) only the
+   chosen year is shown; without it all years are shown one after the other. */
 require __DIR__ . '/inc/bootstrap.php';
 require __DIR__ . '/inc/layout.php';
 
@@ -11,17 +12,23 @@ $projects = db_rows(
        FROM projects
       ORDER BY year IS NULL, year DESC, id DESC'
 );
-foreach ($projects as &$p) {
+
+/* group by year: [ '2023' => [project, ...], ... , 'senza-anno' => [...] ] */
+$years = [];
+foreach ($projects as $p) {
     $p['anchor'] = 'progetto-' . preg_replace('/[^a-z0-9-]/', '', strtolower($p['slug']));
     $p['img'] = image_for_path($p['cover_image_path']) ?? image_for_title($p['title']);
+    $key = $p['year'] ? (string) (int) $p['year'] : 'senza-anno';
+    $years[$key][] = $p;
 }
-unset($p);
+function year_label(string $key): string { return $key === 'senza-anno' ? 'Senza anno' : $key; }
 
 page_start([
     'title'       => 'Progetti — Coro Calicantus',
-    'description' => 'I progetti del Coro Calicantus.',
+    'description' => 'I progetti del Coro Calicantus, anno per anno.',
     'current'     => 'progetti',
     'en'          => 'en/progetti.html',
+    'js'          => ['js/progetti.js'],
 ]);
 ?>
   <main id="main">
@@ -36,49 +43,57 @@ page_start([
 <?php elseif (!$projects): ?>
       <p class="body-l text-muted">Nessun progetto da mostrare.</p>
 <?php else: ?>
-      <p class="body-l text-muted nowrap">Clicca su una copertina per leggere la scheda completa del progetto.</p>
-      <div class="covers__grid">
-<?php foreach ($projects as $p): ?>
+      <p class="body-l text-muted">Scegli un anno, poi clicca su una copertina per leggere la scheda del progetto.</p>
+      <nav class="year-nav" aria-label="Anni dei progetti" data-year-nav>
+<?php $first = true; foreach ($years as $key => $items): ?>
+        <a class="year-nav__link" href="#anno-<?= e($key) ?>" data-year="<?= e($key) ?>"<?= $first ? ' aria-current="true"' : '' ?>><?= e(year_label($key)) ?><span class="year-nav__count"><?= count($items) ?></span></a>
+<?php $first = false; endforeach; ?>
+      </nav>
+<?php endif; ?>
+    </section>
+
+<?php $i = 0; foreach ($years as $key => $items): ?>
+    <div class="project-year" id="anno-<?= e($key) ?>" data-year-group="<?= e($key) ?>" aria-labelledby="h-anno-<?= e($key) ?>">
+      <div class="container project-year__covers" id="copertine-<?= e($key) ?>">
+        <h2 class="year-divider" id="h-anno-<?= e($key) ?>"><span class="heading-m text-ink"><?= e(year_label($key)) ?></span><span class="project-year__count"><?= count($items) ?> <?= count($items) === 1 ? 'progetto' : 'progetti' ?></span></h2>
+        <div class="covers__grid">
+<?php foreach ($items as $p): ?>
           <a class="project-cover<?= $p['img'] ? ' project-cover--photo' : '' ?>" href="#<?= e($p['anchor']) ?>">
 <?php if ($p['img']): ?>
             <?= img_tag($p['img'], '', 'class="project-cover__img" loading="lazy" decoding="async"') ?>
 
 <?php endif; ?>
-<?php if ($p['year']): ?>
-            <span class="eyebrow eyebrow--on-dark"><?= (int) $p['year'] ?></span>
-<?php endif; ?>
+            <span class="eyebrow eyebrow--on-dark"><?= e(year_label($key)) ?></span>
             <span class="heading-s project-cover__title"><?= e($p['title']) ?></span>
             <span class="project-cover__cta">Scopri il progetto ↓</span>
           </a>
 <?php endforeach; ?>
+        </div>
       </div>
-<?php endif; ?>
-    </section>
-
-<?php foreach ($projects as $i => $p):
-    $alt    = $i % 2 === 1;                     // every second section: other colour, photo on the right
-    $class  = $alt ? 'project project--alt' : 'project bg-surface';
-    $photo  = $p['img'] ? '          <div class="ph project__cover ph--photo">' . img_tag($p['img'], 'Copertina del progetto ' . $p['title']) . "</div>\n" : '';
+<?php foreach ($items as $p):
+    $alt   = $i++ % 2 === 1;                    // every second section: other colour, photo on the right
+    $class = $alt ? 'project project--alt' : 'project bg-surface';
+    $photo = $p['img'] ? '          <div class="ph project__cover ph--photo">' . img_tag($p['img'], 'Copertina del progetto ' . $p['title']) . "</div>\n" : '';
 ?>
-    <section class="<?= $class ?><?= $p['img'] ? '' : ' project--no-cover' ?>" id="<?= e($p['anchor']) ?>" aria-labelledby="h-<?= e($p['anchor']) ?>">
-      <div class="container project__row">
+      <section class="<?= $class ?><?= $p['img'] ? '' : ' project--no-cover' ?>" id="<?= e($p['anchor']) ?>" aria-labelledby="h-<?= e($p['anchor']) ?>">
+        <div class="container project__row">
 <?= $alt ? '' : $photo ?>
           <div class="project__details">
             <div class="section-head">
-<?php if ($p['year']): ?>
-              <p class="eyebrow"><?= (int) $p['year'] ?></p>
-<?php endif; ?>
-              <h2 class="display-l text-ink" id="h-<?= e($p['anchor']) ?>"><?= e($p['title']) ?></h2>
+              <p class="eyebrow"><?= e(year_label($key)) ?></p>
+              <h3 class="display-l text-ink" id="h-<?= e($p['anchor']) ?>"><?= e($p['title']) ?></h3>
             </div>
             <div class="project__text body-l text-muted">
 <?= safe_html($p['description_html']) ?>
 
             </div>
-            <a class="text-link" href="#copertine">↑ Torna alle copertine</a>
+            <a class="text-link" href="#copertine">↑ Torna agli anni</a>
           </div>
 <?= $alt ? $photo : '' ?>
-      </div>
-    </section>
+        </div>
+      </section>
+<?php endforeach; ?>
+    </div>
 
 <?php endforeach; ?>
   </main>

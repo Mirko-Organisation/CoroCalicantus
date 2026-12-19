@@ -6,7 +6,7 @@ require __DIR__ . '/inc/layout.php';
 
 $dbOk = db() !== null;
 $concerts = db_rows(
-    'SELECT id, title, event_date, start_time, venue, city, organizer, cover_image_path
+    'SELECT id, title, event_date, start_time, venue, city, organizer, cover_image_path, italiacori_id
        FROM concerts
       WHERE event_date >= ?
       ORDER BY event_date ASC, start_time IS NULL, start_time ASC, id ASC
@@ -49,11 +49,12 @@ page_start([
         <div class="slider">
           <div class="slider__track">
 <?php foreach ($concerts as $c):
-        $img   = image_for_path($c['cover_image_path']);
+        $poster = concert_poster($c);
+        $img   = $poster['thumb'] ?? null;
         $time  = time_short($c['start_time']);
         $place = place_text($c['venue'], $c['city']);
 ?>
-            <a class="concert-card" href="concerti.php#concerto-<?= (int) $c['id'] ?>">
+            <a class="concert-card" href="concerti.php?concerto=<?= (int) $c['id'] ?>#dettaglio">
 <?php if ($img): ?>
               <div class="ph ph--photo"><?= img_tag($img, 'Locandina: ' . $c['title']) ?></div>
 <?php else: ?>

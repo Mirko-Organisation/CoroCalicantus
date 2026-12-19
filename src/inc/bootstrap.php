@@ -76,6 +76,14 @@ function db_error_box(string $what = 'i dati'): string
         . '. Riprova tra qualche minuto.</p>';
 }
 
+/* ---------- Request values ---------- */
+
+/** A text value from $_GET / $_POST ('' if missing or not a simple string, e.g. ?q[]=x). */
+function input_str(array $source, string $key): string
+{
+    return isset($source[$key]) && is_string($source[$key]) ? $source[$key] : '';
+}
+
 /* ---------- Escaping ---------- */
 
 function e(?string $s): string
@@ -230,6 +238,28 @@ function image_for_title(?string $title): ?string
     if (strlen($key) < 8) { return null; }
     foreach (gallery_index()['all'] as $f => $fileKey) {
         if (strpos($fileKey, $key) !== false) { return 'assets/img/gallery/large/' . $f; }
+    }
+    return null;
+}
+
+/** Poster ("locandina") of a concert: ['thumb' => small file, 'large' => big file] or null.
+    1. old-site poster: copy in assets/img/gallery/{thumbs,large}/
+    2. Italia Cori poster: copy in assets/img/locandine/{thumbs,large}/ic-<italiacori_id>.webp */
+function concert_poster(array $c): ?array
+{
+    $large = image_for_path($c['cover_image_path'] ?? null);
+    if ($large) {
+        $thumb = str_replace('/gallery/large/', '/gallery/thumbs/', $large);
+        if (!is_file(dirname(__DIR__) . '/' . $thumb)) { $thumb = $large; }
+        return ['thumb' => $thumb, 'large' => $large];
+    }
+    $ic = (int) ($c['italiacori_id'] ?? 0);
+    if ($ic > 0) {
+        $large = 'assets/img/locandine/large/ic-' . $ic . '.webp';
+        $thumb = 'assets/img/locandine/thumbs/ic-' . $ic . '.webp';
+        if (is_file(dirname(__DIR__) . '/' . $large)) {
+            return ['thumb' => is_file(dirname(__DIR__) . '/' . $thumb) ? $thumb : $large, 'large' => $large];
+        }
     }
     return null;
 }

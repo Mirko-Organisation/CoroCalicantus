@@ -11,7 +11,7 @@ header('X-Robots-Tag: noindex, nofollow');
 $hash = '';
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $pw = (string) ($_POST['password'] ?? '');
+    $pw = input_str($_POST, 'password');
     if (strlen($pw) < 10) {
         $error = 'Usa una password di almeno 10 caratteri.';
     } elseif (strlen($pw) > 72) {
